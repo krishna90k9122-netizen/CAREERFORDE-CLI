@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+storage/user.json
+storage/career-report.md
+storage/career-report.html
+career-report.md
+career-report.html
+*.log
+.DS_Store

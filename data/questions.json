@@ -1,0 +1,408 @@
+{
+  "interviews": {
+    "Full Stack": [
+      {
+        "question": "How do you prevent N+1 query problems and keep API latency low in a full-stack web app?",
+        "keywords": ["join", "eager", "batch", "cache", "redis", "index", "pagination"],
+        "keyPoints": "Explain eager loading/JOINs or DataLoader batching, database indexing, pagination, and caching hot reads with Redis."
+      },
+      {
+        "question": "Compare JWT stateless authentication vs session-based cookie authentication. When would you pick each?",
+        "keywords": ["stateless", "session", "cookie", "httponly", "csrf", "revoke", "refresh"],
+        "keyPoints": "Cover horizontal scaling, token revocation difficulty in JWTs, refresh token rotation, HttpOnly cookies, and CSRF protection."
+      },
+      {
+        "question": "How does React decide when to re-render a component, and how do you diagnose unnecessary renders?",
+        "keywords": ["state", "props", "memo", "key", "profiler", "reference", "context"],
+        "keyPoints": "Discuss state/props/context changes, stable references, list keys, React DevTools Profiler, and memoization trade-offs."
+      }
+    ],
+    "Frontend": [
+      {
+        "question": "Walk through the browser critical rendering path and how you optimize Largest Contentful Paint (LCP).",
+        "keywords": ["dom", "cssom", "render", "preload", "lazy", "bundle", "image"],
+        "keyPoints": "Cover HTML/CSSOM parsing, layout/paint, eliminating render-blocking JS/CSS, preloading hero assets, and code splitting."
+      },
+      {
+        "question": "Explain the JavaScript event loop, microtasks vs macrotasks, and how async/await schedules execution.",
+        "keywords": ["call stack", "microtask", "promise", "macrotask", "queue", "async", "event loop"],
+        "keyPoints": "Explain call stack, Promise callbacks in microtask queue draining before setTimeout macrotasks."
+      },
+      {
+        "question": "How do you design an accessible modal dialog component from scratch?",
+        "keywords": ["aria", "focus", "trap", "escape", "keyboard", "role", "screen reader"],
+        "keyPoints": "Mention role='dialog', aria-modal, focus trapping, restoring focus on close, and Escape key handling."
+      }
+    ],
+    "Backend": [
+      {
+        "question": "How do you make a payment or order-creation API endpoint idempotent?",
+        "keywords": ["idempotency", "key", "unique", "retry", "transaction", "database", "lock"],
+        "keyPoints": "Use a client-supplied idempotency key stored with a unique constraint inside a DB transaction to return cached results on retries."
+      },
+      {
+        "question": "Explain database indexing trade-offs and how a B-Tree index speeds up queries.",
+        "keywords": ["b-tree", "read", "write", "selectivity", "composite", "scan", "storage"],
+        "keyPoints": "Discuss O(log n) lookup, faster reads vs slower writes/extra storage, composite index column order, and avoiding full table scans."
+      },
+      {
+        "question": "How would you design a distributed rate limiter for an API gateway?",
+        "keywords": ["redis", "token bucket", "sliding window", "ttl", "atomic", "lua", "429"],
+        "keyPoints": "Compare token bucket/sliding window, atomic Redis Lua scripts or INCR+EXPIRE, and returning HTTP 429 with Retry-After."
+      }
+    ],
+    "Python": [
+      {
+        "question": "What is the Python GIL, and when should you use asyncio, threading, or multiprocessing?",
+        "keywords": ["gil", "cpu", "i/o", "asyncio", "multiprocessing", "thread", "process"],
+        "keyPoints": "Explain that GIL limits CPU-bound threads to one core; use asyncio/threads for I/O-bound work and multiprocessing for CPU-bound tasks."
+      },
+      {
+        "question": "Why are mutable default arguments dangerous in Python functions, and how do you fix them?",
+        "keywords": ["default", "shared", "none", "definition", "list", "mutable", "call"],
+        "keyPoints": "Default arguments evaluate once at function definition time; use None as default and initialize inside the function."
+      },
+      {
+        "question": "How do generators and iterators improve memory efficiency in large data pipelines?",
+        "keywords": ["yield", "lazy", "memory", "stream", "iterator", "next", "generator"],
+        "keyPoints": "Generators yield items lazily one at a time instead of loading the full collection into memory."
+      }
+    ],
+    "Java": [
+      {
+        "question": "How does HashMap work internally in Java 8+, including collision handling?",
+        "keywords": ["hashcode", "equals", "bucket", "tree", "linked", "load factor", "resize"],
+        "keyPoints": "Explain hashCode/equals contract, bucket array, linked list converting to balanced Red-Black tree at threshold 8, and resizing."
+      },
+      {
+        "question": "Explain how Spring Boot auto-configuration and dependency injection work.",
+        "keywords": ["bean", "ioc", "constructor", "conditional", "classpath", "component", "context"],
+        "keyPoints": "Cover IoC container, constructor injection, @SpringBootApplication, and @Conditional auto-configuration classes."
+      },
+      {
+        "question": "What is the difference between synchronized, ReentrantLock, and volatile in Java concurrency?",
+        "keywords": ["visibility", "atomicity", "lock", "memory", "thread", "fairness", "monitor"],
+        "keyPoints": "volatile ensures visibility across threads without mutual exclusion; synchronized and ReentrantLock provide mutual exclusion with extra features in ReentrantLock."
+      }
+    ],
+    "AI/ML": [
+      {
+        "question": "How do you prevent data leakage during cross-validation and feature engineering?",
+        "keywords": ["split", "pipeline", "scaler", "fit", "transform", "validation", "test"],
+        "keyPoints": "Always fit scalers, imputers, and encoders only on training folds inside a Pipeline before transforming validation/test data."
+      },
+      {
+        "question": "How do you evaluate and reduce hallucinations in a RAG (Retrieval-Augmented Generation) system?",
+        "keywords": ["retrieval", "chunk", "rerank", "citation", "grounding", "eval", "context"],
+        "keyPoints": "Improve chunking and hybrid retrieval/reranking, enforce grounded citations, and measure faithfulness + context recall."
+      },
+      {
+        "question": "Compare precision-recall trade-offs vs ROC-AUC on an imbalanced classification dataset.",
+        "keywords": ["imbalanced", "precision", "recall", "f1", "false positive", "threshold", "pr-auc"],
+        "keyPoints": "ROC-AUC can look overly optimistic when negatives dominate; PR-AUC and threshold-tuned F1/recall better reflect minority class performance."
+      }
+    ],
+    "Data Science": [
+      {
+        "question": "How do you design an A/B test to avoid peeking bias and ensure statistical power?",
+        "keywords": ["sample size", "power", "p-value", "alpha", "randomization", "duration", "significance"],
+        "keyPoints": "Fix sample size and duration upfront using baseline rate, MDE, alpha, and 80% power; avoid stopping early on interim p-values."
+      },
+      {
+        "question": "Explain bias-variance trade-off and how regularization (L1 vs L2) affects it.",
+        "keywords": ["overfitting", "underfitting", "lasso", "ridge", "sparsity", "penalty", "variance"],
+        "keyPoints": "High variance overfits and high bias underfits; L1 (Lasso) drives sparse weights while L2 (Ridge) shrinks correlated coefficients smoothly."
+      }
+    ],
+    "Data Engineering": [
+      {
+        "question": "Compare OLTP vs OLAP systems and explain why Parquet/columnar formats speed up analytics.",
+        "keywords": ["columnar", "compression", "projection", "scan", "row", "warehouse", "partition"],
+        "keyPoints": "Columnar formats read only queried columns, compress homogeneous values tightly, and skip irrelevant row groups via min/max stats."
+      },
+      {
+        "question": "How do you handle late-arriving data and idempotent backfills in an Airflow + Spark pipeline?",
+        "keywords": ["partition", "watermark", "overwrite", "idempotent", "merge", "upsert", "dag"],
+        "keyPoints": "Use logical execution dates, dynamic partition overwrites or MERGE/upsert patterns, and watermarks so reruns never duplicate rows."
+      }
+    ],
+    "DevOps & Cloud": [
+      {
+        "question": "Walk through what happens in Kubernetes when a Pod crashes or fails a readiness vs liveness probe.",
+        "keywords": ["kubelet", "restart", "endpoint", "service", "traffic", "backoff", "container"],
+        "keyPoints": "Failed readiness removes the Pod IP from Service endpoints (stops traffic); failed liveness causes kubelet to restart the container."
+      },
+      {
+        "question": "How do you manage Terraform state safely across a team and prevent drift?",
+        "keywords": ["remote", "lock", "s3", "dynamodb", "plan", "module", "state"],
+        "keyPoints": "Store state in encrypted remote backend with state locking, enforce PR plan reviews, and avoid manual console edits."
+      }
+    ],
+    "Cybersecurity": [
+      {
+        "question": "Explain how SSRF (Server-Side Request Forgery) works and how to defend against it.",
+        "keywords": ["allowlist", "metadata", "internal", "ip", "dns", "redirect", "egress"],
+        "keyPoints": "Block private/loopback/cloud-metadata IP ranges after DNS resolution, validate URL schemes, disable redirects, and enforce egress firewall rules."
+      },
+      {
+        "question": "How does TLS handshake establish an encrypted connection and verify server identity?",
+        "keywords": ["certificate", "ca", "asymmetric", "symmetric", "session key", "ecdhe", "cipher"],
+        "keyPoints": "Server presents CA-signed certificate, client verifies chain/hostname, ECDHE negotiates ephemeral shared secret, and symmetric session keys encrypt data."
+      }
+    ],
+    "Android Development": [
+      {
+        "question": "How does Jetpack Compose minimize recompositions, and what makes a parameter 'stable'?",
+        "keywords": ["recomposition", "immutable", "state", "skip", "remember", "key", "stable"],
+        "keyPoints": "Compose skips functions whose inputs haven't changed if parameters are immutable/stable; use remember, derivedStateOf, and stable keys in LazyColumn."
+      },
+      {
+        "question": "Compare StateFlow vs SharedFlow and how you safely collect Flows in Android UI.",
+        "keywords": ["lifecycle", "repeatonlifecycle", "replay", "state", "hot", "event", "collector"],
+        "keyPoints": "StateFlow holds latest state with replay=1; SharedFlow handles one-off events. Collect with repeatOnLifecycle(STARTED) to avoid background leaks."
+      }
+    ],
+    "iOS Development": [
+      {
+        "question": "How does Swift ARC manage memory, and when do you use weak vs unowned to break retain cycles?",
+        "keywords": ["arc", "retain cycle", "closure", "weak", "unowned", "optional", "nil"],
+        "keyPoints": "Closures capturing self strongly create reference cycles; use [weak self] when self can become nil, and [unowned self] only when lifetime is guaranteed."
+      },
+      {
+        "question": "Explain structured concurrency in Swift using async/await, TaskGroup, and @MainActor.",
+        "keywords": ["actor", "main thread", "cancellation", "task", "race", "isolation", "ui"],
+        "keyPoints": "Actors protect mutable state from data races, @MainActor ensures UI updates run on the main thread, and TaskGroups manage child task lifetimes."
+      }
+    ],
+    "Flutter / Mobile": [
+      {
+        "question": "Explain the difference between Widget tree, Element tree, and RenderObject tree in Flutter.",
+        "keywords": ["immutable", "blueprint", "element", "lifecycle", "layout", "paint", "key"],
+        "keyPoints": "Widgets are immutable configs, Elements manage lifecycle/state and match widgets via Keys, and RenderObjects perform actual layout and painting."
+      },
+      {
+        "question": "How do you prevent jank and keep Flutter animations at 60/120fps?",
+        "keywords": ["const", "build", "isolate", "repaintboundary", "devtools", "list", "frame"],
+        "keyPoints": "Keep build() pure and fast, use const constructors, move heavy JSON parsing to Isolates, and profile shader/layout spikes in DevTools."
+      }
+    ],
+    "Blockchain / Web3": [
+      {
+        "question": "Explain how a reentrancy attack works in Solidity and how to prevent it.",
+        "keywords": ["checks-effects-interactions", "nonreentrant", "state", "fallback", "call", "balance", "guard"],
+        "keyPoints": "Update contract balances BEFORE making external calls (Checks-Effects-Interactions) and add OpenZeppelin ReentrancyGuard."
+      },
+      {
+        "question": "Compare storage, memory, and calldata in Solidity and their gas impact.",
+        "keywords": ["gas", "persistent", "evm", "immutable", "external", "copy", "state"],
+        "keyPoints": "storage persists on-chain (most expensive), memory is temporary and mutable, and calldata is read-only for external inputs (cheapest)."
+      }
+    ],
+    "QA / Test Automation": [
+      {
+        "question": "How do you eliminate flaky tests in Playwright or Cypress E2E suites?",
+        "keywords": ["auto-wait", "locator", "network", "sleep", "isolation", "state", "deterministic"],
+        "keyPoints": "Never use fixed sleeps; rely on web-first assertions/auto-waiting, isolate test data per worker, and mock or seed deterministic backend state."
+      },
+      {
+        "question": "Explain the Test Pyramid and how you decide what to cover at unit vs API vs E2E levels.",
+        "keywords": ["unit", "integration", "contract", "e2e", "speed", "cost", "coverage"],
+        "keyPoints": "Keep fast unit/API contract tests as the broad base and reserve slow E2E tests for critical end-to-end user journeys."
+      }
+    ],
+    "UI/UX Engineering": [
+      {
+        "question": "How do you structure design tokens so Figma and React/CSS stay in sync?",
+        "keywords": ["semantic", "css variables", "theme", "spacing", "color", "contrast", "storybook"],
+        "keyPoints": "Separate primitive tokens from semantic tokens (e.g., --color-bg-surface), export to CSS variables, and validate dark/light contrast in Storybook."
+      },
+      {
+        "question": "What are the most critical WCAG accessibility checks for interactive web components?",
+        "keywords": ["keyboard", "focus", "contrast", "aria", "label", "screen reader", "tabindex"],
+        "keyPoints": "Full keyboard operability, visible focus rings, >=4.5:1 text contrast, semantic HTML landmarks/labels, and respecting prefers-reduced-motion."
+      }
+    ],
+    "Embedded / IoT": [
+      {
+        "question": "Why is the 'volatile' keyword critical in Embedded C, and when is it NOT enough for thread/ISR safety?",
+        "keywords": ["compiler", "optimize", "register", "isr", "atomic", "critical section", "memory"],
+        "keyPoints": "volatile prevents compiler caching in registers for MMIO/ISR flags, but does not guarantee atomic read-modify-write — use mutexes or disable interrupts for shared multi-byte data."
+      },
+      {
+        "question": "Compare UART, SPI, and I2C protocols in terms of speed, wiring, and addressing.",
+        "keywords": ["clock", "full-duplex", "address", "chip select", "pins", "baud", "master"],
+        "keyPoints": "UART is async 2-wire point-to-point; SPI is fast full-duplex using MOSI/MISO/SCLK + CS per slave; I2C is 2-wire (SDA/SCL) with 7-bit device addresses."
+      }
+    ],
+    "Game Development": [
+      {
+        "question": "Why should physics updates run in a fixed timestep loop separate from variable frame rendering?",
+        "keywords": ["delta time", "deterministic", "collision", "tunneling", "fps", "fixedupdate", "interpolation"],
+        "keyPoints": "Variable delta times cause unstable physics and collision tunneling at low FPS; fixed timesteps keep simulation deterministic while rendering interpolates."
+      },
+      {
+        "question": "How does object pooling improve runtime performance in action games?",
+        "keywords": ["gc", "garbage collection", "instantiate", "reuse", "memory", "spike", "frame"],
+        "keyPoints": "Pre-allocating and recycling bullets/enemies avoids frequent heap allocations and GC pause spikes that cause frame stutters."
+      }
+    ]
+  },
+  "challenges": {
+    "Full Stack": [
+      {
+        "title": "Idempotent API + Optimistic UI Flow",
+        "prompt": "Design a 'Like' toggle endpoint and React button that handles rapid double-clicks and offline retries without corrupting the count.",
+        "hint": "Pair optimistic UI state with an idempotency token or debounced reconciliation from the server response."
+      },
+      {
+        "title": "URL Shortener with Analytics",
+        "prompt": "Build an endpoint that creates Base62 short codes, redirects in <20ms using an in-memory/Redis cache, and tracks click counts asynchronously.",
+        "hint": "Separate the hot redirect read path from non-blocking analytics writes."
+      }
+    ],
+    "Frontend": [
+      {
+        "title": "Debounced Search with Race-Condition Guard",
+        "prompt": "Implement a search input hook that debounces keystrokes by 300ms and cancels stale in-flight fetches using AbortController.",
+        "hint": "Return a cleanup function in useEffect that aborts the previous controller."
+      },
+      {
+        "title": "Virtual List Windowing",
+        "prompt": "Render 10,000 rows smoothly at 60fps by computing only the visible slice based on scrollTop and container height.",
+        "hint": "Track startIndex/endIndex and use padding or translateY offset."
+      }
+    ],
+    "Backend": [
+      {
+        "title": "Sliding Window Rate Limiter",
+        "prompt": "Implement a per-IP rate limiter allowing 60 requests per minute with clean HTTP 429 headers and O(1) amortized cleanup.",
+        "hint": "Store timestamps or Redis sorted sets and prune entries older than 60s."
+      },
+      {
+        "title": "Dead-Letter Queue Worker",
+        "prompt": "Build a job processor with exponential backoff retries (max 3 attempts) before moving poisoned payloads to a dead-letter store.",
+        "hint": "Wait baseDelay * 2^attempt with jitter to avoid thundering herds."
+      }
+    ],
+    "Python": [
+      {
+        "title": "Async Concurrent Scraper with Semaphore",
+        "prompt": "Write an asyncio script that fetches 50 URLs concurrently while capping active connections to 5 at a time.",
+        "hint": "Use asyncio.Semaphore(5) inside an async with block alongside asyncio.gather."
+      },
+      {
+        "title": "LRU Cache from Scratch",
+        "prompt": "Implement get(key) and put(key, val) in O(1) time without functools.lru_cache.",
+        "hint": "Use collections.OrderedDict with move_to_end() and popitem(last=False)."
+      }
+    ],
+    "Java": [
+      {
+        "title": "Thread-Safe Bounded Blocking Queue",
+        "prompt": "Implement put() and take() for a fixed-capacity queue using ReentrantLock and Condition variables.",
+        "hint": "Use two conditions (notFull, notEmpty) and guard waits with while loops."
+      },
+      {
+        "title": "Spring Boot Global Exception Handler",
+        "prompt": "Create a @RestControllerAdvice handler that maps validation errors and custom exceptions to consistent RFC-7807 ProblemDetail payloads.",
+        "hint": "Handle MethodArgumentNotValidException and return structured field errors."
+      }
+    ],
+    "AI/ML": [
+      {
+        "title": "Cosine Similarity Top-K Retriever",
+        "prompt": "Write a vectorized NumPy function that takes a query embedding and document matrix (N x D) and returns the top-K most similar indices.",
+        "hint": "Normalize vectors along axis=1, compute dot product, and use np.argpartition."
+      },
+      {
+        "title": "Prompt & RAG Evaluation Harness",
+        "prompt": "Build an automated eval script over 20 golden QA pairs measuring exact/semantic accuracy and average latency.",
+        "hint": "Log per-example pass/fail diffs so regressions are immediately visible."
+      }
+    ],
+    "Data Science": [
+      {
+        "title": "7-Day Retention Cohort SQL Query",
+        "prompt": "Write a SQL query using CTEs and window functions to compute Day-1, Day-7, and Day-30 user retention cohorts.",
+        "hint": "Join signup cohort date with distinct activity dates and group by datediff."
+      }
+    ],
+    "Data Engineering": [
+      {
+        "title": "Idempotent SCD Type 2 Merge",
+        "prompt": "Design a PySpark/SQL MERGE job that expires old customer address records and inserts new active versions without duplicates.",
+        "hint": "Compare incoming row hashes against currently active records (is_current = true)."
+      }
+    ],
+    "DevOps & Cloud": [
+      {
+        "title": "Zero-Downtime Multi-Stage Dockerfile",
+        "prompt": "Shrink a Node/Python container image under 150MB using multi-stage builds, non-root user, and healthcheck probe.",
+        "hint": "Build dependencies in stage 1 and copy only production artifacts onto alpine/distroless."
+      }
+    ],
+    "Cybersecurity": [
+      {
+        "title": "Brute-Force Log Anomaly Detector",
+        "prompt": "Write a Python script that parses auth logs and flags IPs with >10 failed logins inside any 60-second sliding window.",
+        "hint": "Maintain a deque of timestamps per IP and pop entries older than 60 seconds."
+      }
+    ],
+    "Android Development": [
+      {
+        "title": "Offline-First Repository Sync",
+        "prompt": "Design a Kotlin Repository that emits cached Room Flow immediately while refreshing from Retrofit and handling network errors gracefully.",
+        "hint": "Emit local Flow as single source of truth and update Room inside a suspend sync call."
+      }
+    ],
+    "iOS Development": [
+      {
+        "title": "Thread-Safe Image Cache Actor",
+        "prompt": "Implement an in-memory Swift actor cache that deduplicates concurrent image downloads for the same URL.",
+        "hint": "Store in-flight Task<UIImage, Error> instances in a dictionary keyed by URL."
+      }
+    ],
+    "Flutter / Mobile": [
+      {
+        "title": "Paginated Infinite Scroll List",
+        "prompt": "Build a Flutter ListView with Riverpod/BLoC that loads next pages near scroll bottom without duplicate page fetches.",
+        "hint": "Guard fetchNextPage() with an isLoadingMore flag and check ScrollController position."
+      }
+    ],
+    "Blockchain / Web3": [
+      {
+        "title": "Gas-Optimized Merkle Whitelist Mint",
+        "prompt": "Write a Solidity mint function verifying user eligibility using a Merkle proof instead of storing an on-chain mapping.",
+        "hint": "Hash msg.sender into a leaf and verify against the root using OpenZeppelin MerkleProof.verify."
+      }
+    ],
+    "QA / Test Automation": [
+      {
+        "title": "API + UI Hybrid Auth Setup",
+        "prompt": "Speed up a Playwright test suite by logging in once via HTTP POST and reusing saved storageState across tests.",
+        "hint": "Use a global setup project to persist auth cookies/tokens to a JSON state file."
+      }
+    ],
+    "UI/UX Engineering": [
+      {
+        "title": "Keyboard-Accessible Command Palette",
+        "prompt": "Build a Ctrl+K modal filter list supporting Up/Down arrow selection, Enter activation, Escape close, and focus restoration.",
+        "hint": "Track activeIndex modulo filtered length and set aria-activedescendant."
+      }
+    ],
+    "Embedded / IoT": [
+      {
+        "title": "ISR-Safe Ring Buffer in C",
+        "prompt": "Implement a fixed-size circular byte buffer where a UART interrupt pushes bytes and the main loop consumes them lock-free.",
+        "hint": "Use separate volatile head/tail indices with power-of-two capacity masking."
+      }
+    ],
+    "Game Development": [
+      {
+        "title": "Object-Pooled Projectile Manager",
+        "prompt": "Implement a pre-warmed projectile pool in C#/C++ that recycles inactive bullets with zero runtime allocations.",
+        "hint": "Keep an active list and a stack/queue of inactive instances."
+      }
+    ]
+  }
+}

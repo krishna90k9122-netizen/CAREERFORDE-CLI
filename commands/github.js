@@ -1,92 +1,103 @@
 import inquirer from "inquirer";
 import chalk from "chalk";
+import ora from "ora";
 
-import { fetchGitHubProfile } from "../services/githubService.js";
-import { getUser, saveUser } from "../services/userService.js";
-import { analyzeUser } from "../services/githubServices.js";
-import { fetchRepositories } from "../services/githubService.js";
-import { githubStats } from "../services/githubstats.js";
+import {
+  analyzeGitHub,
+  fetchGitHubProfile,
+  fetchRepositories
+} from "../services/githubClient.js";
+import { getUser, updateUser } from "../services/userService.js";
+import { printBullets, printHeader, progressBar } from "../utils/ui.js";
 
-export default async function github() {
+export default async function github(usernameArg) {
+  printHeader("🐙 GitHub Portfolio Audit");
 
-    console.clear();
+  const existing = getUser() || {};
+  let targetUsername = typeof usernameArg === "string" ? usernameArg.trim() : "";
 
-    console.log(chalk.cyan.bold("🐙 GitHub Connect\n"));
-
-    const { username } = await inquirer.prompt([
-        {
-            type: "input",
-            name: "username",
-            message: "Enter GitHub Username:"
-        }
+  if (!targetUsername) {
+    const answer = await inquirer.prompt([
+      {
+        type: "input",
+        name: "username",
+        message: "Enter GitHub Username:",
+        default: existing.github?.username || undefined,
+        validate: (input) => input.trim() !== "" || "Username cannot be empty."
+      }
     ]);
+    targetUsername = answer.username.trim();
+  }
 
-    console.log(chalk.yellow("\nFetching GitHub Profile...\n"));
+  const spinner = ora(`Fetching GitHub profile & repositories for @${targetUsername}...`).start();
 
-    const profile = await fetchGitHubProfile(username);
-    const analysis = analyzeUser(profile);
-    const repos= await fetchRepositories(username);
-    const stats= githubStats(repos);
-
+  try {
+    const profile = await fetchGitHubProfile(targetUsername);
     if (!profile) {
-        console.log(chalk.red("❌ GitHub User Not Found."));
-        return;
+      spinner.fail(`GitHub user "@${targetUsername}" not found.`);
+      return;
     }
 
-    console.log(chalk.green("✅ GitHub Connected!\n"));
+    const repos = await fetchRepositories(targetUsername);
+    const analysis = analyzeGitHub(profile, repos);
+    const { stats } = analysis;
 
-    console.log("======================================");
-    console.log(`👤 Name          : ${profile.name}`);
-    console.log(`🆔 Username      : ${profile.login}`);
-    console.log(`👥 Followers     : ${profile.followers}`);
-    console.log(`➡️ Following     : ${profile.following}`);
-    console.log(`📦 Repositories  : ${profile.public_repos}`);
-    console.log(`🌍 Profile URL   : ${profile.html_url}`);
-    console.log("======================================");
-
-    const user = getUser();
-
-    user.github = {
+    updateUser({
+      github: {
         username: profile.login,
-        name: profile.name,
+        name: profile.name || profile.login,
+        bio: profile.bio || null,
         followers: profile.followers,
         following: profile.following,
         repositories: profile.public_repos,
-        profileUrl: profile.html_url
-    };
+        profileUrl: profile.html_url,
+        score: analysis.score,
+        topLanguages: analysis.topLanguages,
+        stats: {
+          totalRepos: stats.totalRepos,
+          totalStars: stats.totalStars,
+          totalForks: stats.totalForks,
+          originalRepos: stats.originalRepos
+        },
+        syncedAt: new Date().toISOString()
+      }
+    });
 
-    saveUser(user);
+    spinner.succeed(`GitHub connected & audited (@${profile.login})!\n`);
 
-    console.log(chalk.green("\n✔ GitHub Profile Saved Successfully."));
+    console.log(`👤 Name          : ${profile.name || profile.login}`);
+    console.log(`🆔 Username      : @${profile.login}`);
+    console.log(`👥 Followers     : ${profile.followers}  |  ➡️ Following: ${profile.following}`);
+    console.log(`📦 Public Repos  : ${profile.public_repos} (${stats.originalRepos} original, ${stats.forkedRepos} forked)`);
+    console.log(`⭐ Total Stars   : ${stats.totalStars}  |  🍴 Total Forks: ${stats.totalForks}`);
+    console.log(`🌍 Profile URL   : ${profile.html_url}`);
 
+    printHeader("📊 GitHub Engineering Score");
+    console.log(`  Score: ${progressBar(analysis.score)} ${chalk.bold(`${analysis.score}/100`)}`);
 
-console.log("\n======================================");
-console.log(chalk.cyan.bold("📊 AI GitHub Analysis"));
-console.log("======================================");
+    console.log(chalk.green.bold("\n✅ Strengths"));
+    printBullets(analysis.strengths, chalk.green);
 
-console.log(`⭐ GitHub Score : ${analysis.score}/10`);
+    console.log(chalk.yellow.bold("\n⚠ Improvements"));
+    printBullets(analysis.improvements, chalk.yellow, "Looking strong across all checks!");
 
-console.log(chalk.green("\n✅ Strengths"));
+    if (stats.topRepos.length > 0) {
+      console.log(chalk.cyan.bold("\n🔥 Top Repositories"));
+      stats.topRepos.forEach((repo) => {
+        console.log(`  • ${chalk.bold(repo.name)} (${repo.language}) — ⭐ ${repo.stars} | 🍴 ${repo.forks}`);
+      });
+    }
 
-analysis.strengths.forEach((item) => {
-    console.log(`• ${item}`);
-});
+    if (analysis.topLanguages.length > 0) {
+      console.log(chalk.cyan.bold("\n💻 Top Languages"));
+      analysis.topLanguages.forEach(({ language, count }) => {
+        console.log(`  • ${language}: ${count} repos`);
+      });
+    }
 
-console.log(chalk.yellow("\n⚠ Needs Improvement"));
-
-analysis.improvements.forEach((item) => {
-    console.log(`• ${item}`);
-});
-
-console.log("\n📊 Repository Statistics\n");
-
-console.log(`📦 Total Repositories : ${stats.totalRepos}`);
-console.log(`⭐ Total Stars        : ${stats.totalStats}`);
-console.log(`🍴 Total Forks        : ${stats.totalForks}`);
-
-console.log("\n💻 Languages");
-
-Object.entries(stats.languages).forEach(([lang, count]) => {
-    console.log(`• ${lang} : ${count}`);
-});
+    console.log(chalk.gray("\n✔ Saved GitHub analytics to local profile.\n"));
+  } catch (error) {
+    spinner.fail("Failed to audit GitHub profile.");
+    console.log(chalk.red(`${error.message}\n`));
+  }
 }

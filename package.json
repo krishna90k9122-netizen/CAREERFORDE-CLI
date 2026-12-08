@@ -1,15 +1,45 @@
 {
   "name": "careerforge-cli",
   "version": "1.0.0",
-  "description": "AI Career Assistant CLI",
+  "description": "AI-powered Career Assistant CLI for Resume ATS Analysis, JD Matching, GitHub Audits, Readiness Scoring, Roadmaps, and Mock Interviews",
   "type": "module",
   "main": "index.js",
   "bin": {
     "careerforge": "./index.js"
   },
+  "files": [
+    "commands/",
+    "config/",
+    "data/",
+    "services/",
+    "utils/",
+    "index.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "scripts": {
     "start": "node index.js",
-    "dev": "node index.js"
+    "dev": "node index.js",
+    "test": "node --test tests/*.test.js",
+    "build:exe": "node scripts/build-exe.js"
+  },
+  "keywords": [
+    "cli",
+    "career",
+    "resume-analyzer",
+    "ats",
+    "github-analytics",
+    "developer-tools",
+    "nodejs"
+  ],
+  "author": "Krishna Gupta",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/krishna90k9122-netizen/CAREERFORDE-CLI.git"
   },
   "dependencies": {
     "axios": "^1.18.1",
@@ -19,7 +49,10 @@
     "figlet": "^1.11.0",
     "inquirer": "^14.0.2",
     "ora": "^9.4.1",
-    "pdf-parse": "^1.1.1",
     "pdf-parse-fork": "^1.2.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "postject": "^1.0.0-alpha.6"
   }
 }
